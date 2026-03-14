@@ -1,0 +1,30 @@
+{
+  "lexicon": 1,
+  "id": "community.dreamlog.comment",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "A comment on a dream",
+      "record": {
+        "type": "object",
+        "required": ["text", "subject", "createdAt"],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "subject": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Reference to the dream being commented on"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

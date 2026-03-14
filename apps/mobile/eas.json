@@ -1,0 +1,32 @@
+{
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_PDS_URL": "https://dl-pds.na47.io",
+        "EXPO_PUBLIC_APPVIEW_URL": "https://dl-api.na47.io"
+      }
+    },
+    "development": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_PDS_URL": "http://192.168.0.105:3000",
+        "EXPO_PUBLIC_APPVIEW_URL": "http://192.168.0.105:4000"
+      }
+    },
+    "production": {
+      "android": {},
+      "ios": {},
+      "env": {
+        "EXPO_PUBLIC_PDS_URL": "https://dl-pds.na47.io",
+        "EXPO_PUBLIC_APPVIEW_URL": "https://dl-api.na47.io"
+      }
+    }
+  }
+}

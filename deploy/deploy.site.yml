@@ -1,0 +1,33 @@
+# Deploy: kamal deploy -c deploy/deploy.site.yml
+
+service: dreamlog-site
+image: na47io/dreamlog-site
+
+servers:
+  web:
+    hosts:
+      - 49.12.221.148
+
+proxy:
+  ssl: true
+  host: dreamlog.na47.io
+  app_port: 80
+  healthcheck:
+    path: /
+
+builder:
+  dockerfile: site/Dockerfile
+  context: .
+  arch: arm64
+
+ssh:
+  user: root
+
+volumes:
+  - /data/dreamlog/site:/data
+
+registry:
+  server: ghcr.io
+  username: na47io
+  password:
+    - KAMAL_REGISTRY_PASSWORD

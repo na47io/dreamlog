@@ -1,0 +1,42 @@
+# TODO: Move secrets to env vars or a vault before committing anywhere
+#
+# Deploy: kamal deploy -c deploy/deploy.appview.yml
+
+service: dreamlog-appview
+image: na47io/dreamlog-appview
+
+servers:
+  web:
+    hosts:
+      - 49.12.221.148
+
+proxy:
+  ssl: true
+  host: dl-api.na47.io
+  app_port: 4000
+  healthcheck:
+    path: /health
+
+builder:
+  context: .
+  dockerfile: deploy/appview/Dockerfile
+  arch: arm64
+
+ssh:
+  user: root
+
+registry:
+  server: ghcr.io
+  username: na47io
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+volumes:
+  - /data/dreamlog/appview:/app/services/appview/data
+
+env:
+  clear:
+    PDS_URL: https://dl-pds.na47.io
+    PORT: "4000"
+    WS_PORT: "4001"
+    DB_PATH: /app/services/appview/data/dreamlog.db

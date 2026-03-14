@@ -1,0 +1,26 @@
+[env]
+LOCAL_IP = "{{exec(command='ipconfig getifaddr en0')}}"
+PDS_PORT = "3000"
+APPVIEW_PORT = "4000"
+PDS_URL = "http://{{env.LOCAL_IP}}:{{env.PDS_PORT}}"
+APPVIEW_URL = "http://{{env.LOCAL_IP}}:{{env.APPVIEW_PORT}}"
+APPVIEW_WS_PORT = "4001"
+EXPO_PUBLIC_APPVIEW_WS_URL = "ws://{{env.LOCAL_IP}}:{{env.APPVIEW_WS_PORT}}"
+PDS_ADMIN_PASSWORD = "0918eafaa04c6cce31dc9deec06d4f30"
+EXPO_PUBLIC_PDS_URL = "{{env.PDS_URL}}"
+EXPO_PUBLIC_APPVIEW_URL = "{{env.APPVIEW_URL}}"
+ANDROID_HOME = "/opt/homebrew/share/android-commandlinetools"
+JAVA_HOME = "/opt/homebrew/opt/openjdk@17"
+PATH = "{{env.JAVA_HOME}}/bin:{{env.ANDROID_HOME}}/platform-tools:{{env.PATH}}"
+
+[tasks.pds]
+description = "Start the PDS"
+run = "docker-compose up -d"
+
+[tasks.appview]
+description = "Start the App View"
+run = "cd services/appview && npx tsx src/index.ts"
+
+[tasks.expo]
+description = "Start Expo dev server"
+run = "cd apps/mobile && npx expo start --go --clear"

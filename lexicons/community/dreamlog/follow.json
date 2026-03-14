@@ -1,0 +1,26 @@
+{
+  "lexicon": 1,
+  "id": "community.dreamlog.follow",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "A follow relationship",
+      "record": {
+        "type": "object",
+        "required": ["subject", "createdAt"],
+        "properties": {
+          "subject": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the user being followed"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

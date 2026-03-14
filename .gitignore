@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.db
+.env
+.expo/
+apps/mobile/ios/
+apps/mobile/android/
+mise.local.toml

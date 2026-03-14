@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamLog — Dashboard</title>
+<link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, system-ui, sans-serif; background: #fff; color: #000; padding: 40px 24px; max-width: 600px; margin: 0 auto; }
+h1 { font-size: 24px; margin-bottom: 8px; }
+.subtitle { color: #888; font-size: 14px; margin-bottom: 32px; }
+.online { color: #22c55e; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+.card { border: 1px solid #eee; border-radius: 8px; padding: 16px; text-align: center; }
+.card .num { font-size: 28px; font-weight: bold; }
+.card .label { font-size: 12px; color: #888; margin-top: 4px; }
+h2 { font-size: 16px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.section { margin-bottom: 32px; }
+.leaderboard { list-style: none; }
+.leaderboard li { padding: 8px 0; border-bottom: 1px solid #f5f5f5; display: flex; justify-content: space-between; font-size: 14px; }
+.leaderboard .count { color: #888; }
+.loading { color: #ccc; text-align: center; padding: 40px; }
+a { color: #000; }
+</style>
+</head>
+<body>
+<h1>🕷️ DreamLog</h1>
+<p class="subtitle">live dashboard · <span id="online" class="online">-</span> online</p>
+
+<div class="grid" id="totals">
+  <div class="card"><div class="num" id="t-users">-</div><div class="label">users</div></div>
+  <div class="card"><div class="num" id="t-dreams">-</div><div class="label">dreams</div></div>
+  <div class="card"><div class="num" id="t-likes">-</div><div class="label">likes</div></div>
+  <div class="card"><div class="num" id="t-comments">-</div><div class="label">comments</div></div>
+  <div class="card"><div class="num" id="t-follows">-</div><div class="label">follows</div></div>
+  <div class="card"><div class="num" id="t-online">-</div><div class="label">online now</div></div>
+</div>
+
+<div class="section">
+  <h2>Last 24 hours</h2>
+  <div class="grid">
+    <div class="card"><div class="num" id="d-dreams">-</div><div class="label">dreams</div></div>
+    <div class="card"><div class="num" id="d-likes">-</div><div class="label">likes</div></div>
+    <div class="card"><div class="num" id="d-comments">-</div><div class="label">comments</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Top Dreamers</h2>
+  <ul class="leaderboard" id="leaderboard">
+    <li class="loading">loading...</li>
+  </ul>
+</div>
+
+<p style="margin-top: 40px;"><a href="/">← back</a></p>
+
+<script>
+const API = 'https://dl-api.na47.io'
+
+async function load() {
+  try {
+    const res = await fetch(API + '/api/stats')
+    const d = await res.json()
+
+    document.getElementById('t-users').textContent = d.totals.users
+    document.getElementById('t-dreams').textContent = d.totals.dreams
+    document.getElementById('t-likes').textContent = d.totals.likes
+    document.getElementById('t-comments').textContent = d.totals.comments
+    document.getElementById('t-follows').textContent = d.totals.follows
+    document.getElementById('t-online').textContent = d.online
+    document.getElementById('online').textContent = d.online + ' online'
+
+    document.getElementById('d-dreams').textContent = d.last24h.dreams
+    document.getElementById('d-likes').textContent = d.last24h.likes
+    document.getElementById('d-comments').textContent = d.last24h.comments
+
+    const lb = document.getElementById('leaderboard')
+    lb.innerHTML = d.topDreamers.map(t =>
+      `<li><span>${t.handle}</span><span class="count">${t.dreams} dreams</span></li>`
+    ).join('') || '<li>no dreamers yet</li>'
+  } catch (e) {
+    console.error(e)
+  }
+}
+
+load()
+setInterval(load, 10000)
+</script>
+</body>
+</html>
